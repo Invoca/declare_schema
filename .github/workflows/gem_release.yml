@@ -7,9 +7,6 @@ on:
 
 name: Create Release
 
-permissions:
-  contents: read
-
 jobs:
   build:
     name: Create Release
