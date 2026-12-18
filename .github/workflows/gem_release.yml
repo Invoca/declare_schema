@@ -7,10 +7,15 @@ on:
 
 name: Create Release
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Create Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Get version from tag
         id: tag_name
