@@ -45,7 +45,7 @@ jobs:
           - 3306:3306
     steps:
       - uses: actions/checkout@v2
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: ${{matrix.ruby}}
           bundler: 2.5
