@@ -26,6 +26,10 @@ ActiveRecord::Base.connection.schema_cache.clear!
   ActiveRecord::Base.connection.execute("SET FOREIGN_KEY_CHECKS = 1") rescue nil # rubocop:disable Style/RescueModifier
 end
 
+if ActiveRecord::Base.connection.table_exists?('schema_migrations')
+  ActiveRecord::Base.connection.execute("DELETE FROM #{ActiveRecord::Base.connection.quote_table_name('schema_migrations')}")
+end
+
 ActiveRecord::Base.send(:descendants).each do |model|
   unless model.name['Active'] || model.name['Application']
     nuke_model_class(model)
